@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}学习 - 背单词{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <h1>学习模块</h1>
+  <p>今天有 {{ due_count }} 个单词待复习。这里可以背诵单词，也可以查看最近的学习记录。</p>
+</section>
+
+<section class="panel practice-panel">
+  <div class="section-title">
+    <h2>今日复习</h2>
+    <button id="startReview">开始今日复习</button>
+  </div>
+  <div id="reviewCard" class="practice-card">
+    <p class="muted">点击开始后，这里会显示今日需要复习的单词。</p>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>学习记录</h2>
+  {% if recent_records %}
+  <ul class="records">
+    {% for record in recent_records %}
+    <li>
+      <span>{{ record.created_at }}</span>
+      <strong>{{ record.word or '已删除单词' }}</strong>
+      <em>{{ record.mode }} / {{ record.result }}</em>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">还没有学习记录。</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}词库 - 背单词{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <h1>词库</h1>
+  <p>在这里一个一个添加单词，也可以用文件批量导入。</p>
+</section>
+
+{% if message %}
+<section class="notice">
+  {{ message }}
+</section>
+{% endif %}
+
+<section class="split">
+  <div class="panel">
+    <h2>单个添加</h2>
+    <form method="post" action="{{ url_for('main.add_word') }}" class="stack">
+      <label>单词<input name="word" required placeholder="example"></label>
+      <label>中文意思<input name="meaning" required placeholder="例子；示例"></label>
+      <label>例句<textarea name="example" rows="3" placeholder="This is an example."></textarea></label>
+      <button type="submit">添加</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>文件导入</h2>
+    <form method="post" action="{{ url_for('main.import_words') }}" enctype="multipart/form-data" class="stack">
+      <label>选择 CSV/TXT 文件
+        <input type="file" name="word_file" accept=".csv,.txt">
+      </label>
+      <button type="submit">导入文件</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>文件格式</h2>
+    <div class="example-box compact">
+      <p>每行一个单词，顺序是：单词,中文意思,例句</p>
+      <pre>apple,苹果,Apple is red.
+book,书,I read a book.</pre>
+    </div>
+  </div>
+</section>
+
+<section class="panel word-list">
+  <h2>我的词库</h2>
+  {% if words %}
+  <div class="table">
+    {% for item in words %}
+    <article class="word-row">
+      <form method="post" action="{{ url_for('main.edit_word', word_id=item.id) }}" class="edit-form">
+        <input name="word" value="{{ item.word }}" required>
+        <input name="meaning" value="{{ item.meaning }}" required>
+        <input name="example" value="{{ item.example }}">
+        <button type="button" class="speak-btn" data-word="{{ item.word }}">发音</button>
+        <button type="submit">保存</button>
+      </form>
+      <form method="post" action="{{ url_for('main.delete_word', word_id=item.id) }}">
+        <button class="danger" type="submit">删除</button>
+      </form>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">先添加几个单词，背诵和测试模式就会自动可用。</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - 背单词{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <h1>学习首页</h1>
+  <p>查看今天的学习情况，然后进入词库、背诵或测试页面。</p>
+</section>
+
+<section class="stats-grid">
+  <div class="stat">
+    <span>单词总数</span>
+    <strong>{{ stats.total_words }}</strong>
+  </div>
+  <div class="stat">
+    <span>复习次数</span>
+    <strong>{{ stats.total_reviews }}</strong>
+  </div>
+  <div class="stat">
+    <span>答对次数</span>
+    <strong>{{ stats.total_correct }}</strong>
+  </div>
+  <div class="stat highlight">
+    <span>今日待复习</span>
+    <strong>{{ due_count }}</strong>
+  </div>
+</section>
+
+<section class="quick-grid">
+  <a class="quick-link" href="{{ url_for('main.words_page') }}">
+    <strong>管理词库</strong>
+    <span>单个添加，也可以用 CSV/TXT 文件导入。</span>
+  </a>
+  <a class="quick-link" href="{{ url_for('main.review_page') }}">
+    <strong>学习模块</strong>
+    <span>背诵单词，并查看最近的学习记录。</span>
+  </a>
+  <a class="quick-link" href="{{ url_for('main.test_page') }}">
+    <strong>进入测试</strong>
+    <span>随机抽题，检查记忆是否牢固。</span>
+  </a>
+</section>
+{% endblock %}
